@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farad — Game Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky-bg-1: #e0f2fe;
+      --sky-bg-2: #bae6fd;
+      --sky-bg-3: #f0f9ff;
+      --sky-primary: #0284c7;
+      --sky-bright: #0ea5e9;
+      --sky-cyan: #06b6d4;
+      --sky-dark: #0c4a6e;
+      --accent-gold: #f59e0b;
+      --accent-pink: #ec4899;
+      --accent-green: #10b981;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(14, 165, 233, 0.35);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-soft: 0 12px 30px rgba(2, 132, 199, 0.14);
+      --shadow-glow: 0 0 20px rgba(14, 165, 233, 0.35);
+      --transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(135deg, var(--sky-bg-1) 0%, var(--sky-bg-2) 45%, var(--sky-bg-3) 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Decorative Game Sky Grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    h1, h2, h3, .brand-logo, .nav-btn, .badge, .btn {
+      font-family: 'Chakra Petch', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid var(--card-border);
+      box-shadow: 0 4px 20px rgba(2, 132, 199, 0.08);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--sky-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sky-bright), var(--sky-cyan));
+      box-shadow: 0 0 10px var(--sky-bright);
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 2px solid transparent;
+      color: var(--sky-dark);
+      padding: 0.45rem 0.78rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .nav-btn:hover {
+      background: rgba(14, 165, 233, 0.14);
+      border-color: rgba(14, 165, 233, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--sky-bright), var(--sky-primary));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Reusable Card & Header */
+    .section-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.15);
+      color: var(--sky-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      border: 1px solid rgba(14, 165, 233, 0.3);
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      color: var(--sky-dark);
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(8px);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      border-color: var(--sky-bright);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft), var(--shadow-glow);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid transparent;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--sky-bright), var(--sky-primary));
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.32);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(2, 132, 199, 0.45);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--sky-primary);
+      border-color: var(--sky-bright);
+    }
+
+    .btn-secondary:hover {
+      background: var(--sky-bg-1);
+      transform: translateY(-2px);
+    }
+
+    /* Hero / Beranda */
+    .hero-box {
+      background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(224,242,254,0.92));
+      border: 2px solid var(--sky-bright);
+      border-radius: 26px;
+      padding: 3rem 2rem;
+      box-shadow: var(--shadow-soft), 0 0 30px rgba(14, 165, 233, 0.18);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      color: var(--sky-dark);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title span {
+      color: var(--sky-bright);
+    }
+
+    .hero-tagline {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--accent-gold), #fbbf24);
+      color: #451a03;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-bio {
+      max-width: 680px;
+      margin: 0 auto 1.8rem;
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.85rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-done { background: #d1fae5; color: #065f46; border: 1px solid #34d399; }
+    .badge-progress { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+    .badge-soon { background: #fce7f3; color: #9d174d; border: 1px solid #f472b6; }
+
+    /* Project Thumbnails */
+    .project-thumb {
+      width: 100%;
+      height: 165px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 2px solid var(--card-border);
+      background: #fff;
+      color: var(--sky-dark);
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--sky-bright);
+      color: #fff;
+      border-color: var(--sky-bright);
+    }
+
+    /* Pills / Chips */
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.75rem; }
+    .chip {
+      background: #e0f2fe;
+      color: var(--sky-dark);
+      border: 1.5px solid #7dd3fc;
+      padding: 0.4rem 0.85rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* About Me Profile */
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .profile-layout { grid-template-columns: 1fr; }
+    }
+
+    .avatar-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      border: 3px solid var(--sky-bright);
+      background: linear-gradient(135deg, #bae6fd, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .timeline-item {
+      border-left: 3px solid var(--sky-bright);
+      padding-left: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Forms */
+    .form-group { margin-bottom: 1rem; }
+    .form-label { display: block; font-weight: 600; margin-bottom: 0.35rem; color: var(--sky-dark); }
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 0.7rem 0.95rem;
+      border-radius: 12px;
+      border: 2px solid var(--card-border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--sky-bright);
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.16);
+    }
+
+    /* Chat Bubble Testimonial */
+    .chat-bubble {
+      background: #fff;
+      border: 2px solid var(--card-border);
+      border-radius: 18px 18px 18px 4px;
+      padding: 1.1rem 1.25rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Coming Soon Locked Card */
+    .locked-panel {
+      text-align: center;
+      padding: 4rem 1.5rem;
+      border: 2px dashed var(--sky-bright);
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 24px;
+    }
+
+    .lock-icon {
+      font-size: 3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--sky-dark);
+      font-size: 0.9rem;
+      border-top: 2px solid rgba(14, 165, 233, 0.2);
+      background: rgba(255, 255, 255, 0.55);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigasi Utama 10 Halaman -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand-logo" onclick="openPage('beranda')">
+        <span class="brand-dot"></span>
+        FARAD
+      </div>
+      <nav class="nav-menu" id="navMenu">
+        <button class="nav-btn active" data-target="beranda">1. Beranda</button>
+        <button class="nav-btn" data-target="project">2. Project</button>
+        <button class="nav-btn" data-target="education">3. Edu & Skills</button>
+        <button class="nav-btn" data-target="about">4. About Me</button>
+        <button class="nav-btn" data-target="contact">5. Contact</button>
+        <button class="nav-btn" data-target="services">6. Services</button>
+        <button class="nav-btn" data-target="testimoni">7. Testimoni</button>
+        <button class="nav-btn" data-target="blog">8. Blog</button>
+        <button class="nav-btn" data-target="soon1">9. Coming Soon</button>
+        <button class="nav-btn" data-target="soon2">10. Coming Soon</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. BERANDA (Tanpa Foto Profil) -->
+    <section id="beranda" class="page-section active">
+      <div class="hero-box">
+        <div class="hero-tagline">✨ "Jangan pernah meragukan dirimu sendiri"</div>
+        <h1 class="hero-title">Halo, aku <span>Farad</span>!</h1>
+        <p class="hero-bio">
+          Siswa kelas 12 jurusan <strong>Game Development</strong> di SMK Telkom Malang dengan fokus sebagai <strong>Game Programmer</strong>. Aku suka membangun game, antarmuka UI/UX yang rapi, dan konten kreatif.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openPage('project')">Lihat Project & Karyaku</button>
+          <button class="btn btn-secondary" onclick="openPage('about')">Kenali Lebih Lengkap</button>
+        </div>
+      </div>
+
+      <h3 style="color: var(--sky-dark); margin-bottom: 1rem;">Highlight Karya Pilihan</h3>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-done">Selesai</span>
+          <h3 style="margin: 0.5rem 0;">The Code Air Roblox 2024</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">Game Roblox obby bertema lingkungan untuk lomba The Code Air 2024.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-done">Selesai</span>
+          <h3 style="margin: 0.5rem 0;">Global Game Jam 2026</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">Game bertema hacker yang dibuat dalam 48 jam dengan tema event "Topeng".</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-done">Selesai</span>
+          <h3 style="margin: 0.5rem 0;">Podcast Editor</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">Proyek tugas sekolah P5 sebagai editor video podcast.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROJECT -->
+    <section id="project" class="page-section">
+      <div class="section-header">
+        <span class="section-tag">Quest & Karya</span>
+        <h2 class="section-title">Daftar Project</h2>
+        <p class="section-subtitle">Kumpulan proyek yang sudah selesai, sedang dikerjakan, maupun rencana mendatang.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterProjects('all', this)">Semua</button>
+        <button class="filter-btn" onclick="filterProjects('selesai', this)">Selesai</button>
+        <button class="filter-btn" onclick="filterProjects('dikerjakan', this)">Dikerjakan</button>
+        <button class="filter-btn" onclick="filterProjects('soon', this)">Coming Soon</button>
+      </div>
+
+      <div class="grid-3" id="projectGrid">
+        <!-- Project 1 -->
+        <div class="card project-item" data-status="selesai">
+          <div class="project-thumb">The Code Air Roblox 2024</div>
+          <span class="badge badge-done">Selesai</span>
+          <h3 style="margin: 0.6rem 0 0.3rem;">The Code Air Roblox 2024</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.7rem;">
+            Lomba pembuatan game Roblox dengan tema lingkungan. Game berupa Roblox Obby edukatif terkait lingkungan.
+          </p>
+          <p style="font-size: 0.85rem; margin-bottom: 1rem;"><strong>Deadline:</strong> 2 Bulan (Sep – Nov 2024)</p>
+          <!-- GANTI href="#" DENGAN LINK PROJECTMU -->
+          <a href="#" class="btn btn-primary" style="width: 100%;" target="_blank">Coba Sekarang</a>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="card project-item" data-status="selesai">
+          <div class="project-thumb" style="background: linear-gradient(135deg, #06b6d4, #0c4a6e);">Global Game Jam 2026</div>
+          <span class="badge badge-done">Selesai</span>
+          <h3 style="margin: 0.6rem 0 0.3rem;">Global Game Jam 2026</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.7rem;">
+            Event tahunan Global Game Jam 48 jam. Bersama tim membuat game hacker dengan tema event yaitu "Topeng".
+          </p>
+          <p style="font-size: 0.85rem; margin-bottom: 1rem;"><strong>Deadline:</strong> 48 Jam (Akhir Jan – Awal Feb 2026)</p>
+          <!-- GANTI href="#" DENGAN LINK PROJECTMU -->
+          <a href="#" class="btn btn-primary" style="width: 100%;" target="_blank">Coba Sekarang</a>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="card project-item" data-status="selesai">
+          <div class="project-thumb" style="background: linear-gradient(135deg, #0ea5e9, #3b82f6);">Podcast Editor</div>
+          <span class="badge badge-done">Selesai</span>
+          <h3 style="margin: 0.6rem 0 0.3rem;">Podcast Editor</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.7rem;">
+            Proyek tugas sekolah P5 di mana aku bertugas sebagai editor video podcast dari awal hingga siap tayang.
+          </p>
+          <p style="font-size: 0.85rem; margin-bottom: 1rem;"><strong>Deadline:</strong> 1 Minggu</p>
+          <!-- GANTI href="#" DENGAN LINK PROJECTMU -->
+          <a href="#" class="btn btn-primary" style="width: 100%;" target="_blank">Coba Sekarang</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EDUCATION & SKILLS -->
+    <section id="education" class="page-section">
+      <div class="section-header">
+        <span class="section-tag">Statistik & Edukasi</span>
+        <h2 class="section-title">Education & Skills</h2>
+        <p class="section-subtitle">Kemampuan utama, tools, serta ruang berbagi materi edukasi.</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <h3>Daftar Skill</h3>
+          <div class="chip-wrap">
+            <span class="chip">UI/UX Design</span>
+            <span class="chip">C#</span>
+            <span class="chip">Streamer</span>
+            <span class="chip">Komunikatif</span>
+            <span class="chip">Public Speaking</span>
+            <span class="chip">Game Programmer</span>
+            <span class="chip">Game Design</span>
+            <span class="chip">Project Manager</span>
+            <span class="chip">Game Director</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Tools yang Biasa Digunakan</h3>
+          <div class="chip-wrap">
+            <span class="chip">Figma</span>
+            <span class="chip">CapCut</span>
+            <span class="chip">Filmora</span>
+            <span class="chip">VS Code</span>
+            <span class="chip">GitHub</span>
+            <span class="chip">Unity Engine</span>
+            <span class="chip">Unreal Engine</span>
+            <span class="chip">Construct</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Template Edukasi Fleksibel -->
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h3>Materi Edukasi (Template Siap Input)</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin: 0.4rem 0 1rem;">
+          Tambahkan kartu materi edukasi barumu langsung di dalam kode HTML bagian ini kapan saja.
+        </p>
+        <div class="grid-2">
+          <!-- Duplikasi div.card ini untuk menambah materi baru -->
+          <div class="card" style="background: #f0f9ff;">
+            <h4>[Judul Materi Edukasi 1]</h4>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.35rem;">[Tulis penjelasan singkat materi atau link tutorial di sini.]</p>
+          </div>
+          <div class="card" style="background: #f0f9ff;">
+            <h4>[Judul Materi Edukasi 2]</h4>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.35rem;">[Tulis penjelasan singkat materi atau link tutorial di sini.]</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kotak Saran & Kritik -->
+      <div class="card">
+        <h3>Kirim Saran & Kritik</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem;">Punya masukan atau ide untuk karya maupun edukasi yang ingin kubahas? Kirim di sini!</p>
+        <form onsubmit="handleFeedback(event)">
+          <div class="form-group">
+            <label class="form-label">Nama / Anonim</label>
+            <input type="text" class="form-input" placeholder="Tulis namamu..." required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Saran atau Kritik</label>
+            <textarea class="form-textarea" rows="3" placeholder="Tulis pesanmu di sini..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Kirim Masukan</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. ABOUT ME -->
+    <section id="about" class="page-section">
+      <div class="section-header">
+        <span class="section-tag">Profil Lengkap</span>
+        <h2 class="section-title">About Me</h2>
+      </div>
+
+      <div class="card profile-layout">
+        <div>
+          <!-- Ganti isi avatar-box dengan: <img src="foto-kamu.jpg" alt="Faris Abiyyu Adjani"> -->
+          <div class="avatar-box">FARAD</div>
+          <p style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 0.5rem;">
+            *Ganti dengan file foto profilmu di kode
+          </p>
+        </div>
+        <div>
+          <h3 style="font-size: 1.5rem; color: var(--sky-dark);">Faris Abiyyu Adjani (Farad)</h3>
+          <p style="color: var(--sky-primary); font-weight: 700; margin-bottom: 1rem;">Game Development • Game Programmer</p>
+          <p style="color: var(--text-main); line-height: 1.7; margin-bottom: 1.25rem;">
+            Aku merupakan seorang siswa SMK Telkom Malang kelas 12 dengan jurusan Game Development dengan keahlian Game Programmer. Aku sangat berminat di bidang dunia teknologi dan karya kreatif serta sangat suka bermain game, khususnya game AAA berstory.
+          </p>
+
+          <h4 style="margin-bottom: 0.75rem; color: var(--sky-dark);">Riwayat Pendidikan</h4>
+          <div class="timeline-item"><strong>SMK Telkom Malang</strong> — Game Development (2024 – 2027)</div>
+          <div class="timeline-item"><strong>SMP AL-MADANI</strong> (2021 – 2024)</div>
+          <div class="timeline-item"><strong>SD AL-MADANI</strong> (2015 – 2021)</div>
+          <div class="timeline-item"><strong>TK Pembina</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT -->
+    <section id="contact" class="page-section">
+      <div class="section-header">
+        <span class="section-tag">Terhubung</span>
+        <h2 class="section-title">Contact</h2>
+        <p class="section-subtitle">Hubungi aku melalui media sosial di bawah ini atau kirim pesan langsung.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Kanal Kontak</h3>
+          <div style="display: grid; gap: 0.75rem; margin-top: 1rem;">
+            <a class="btn btn-secondary" href="mailto:farisabiyyuadjani@gmail.com">📧 Email: farisabiyyuadjani@gmail.com</a>
+            <a class="btn btn-secondary" href="https://discord.gg/YnqfqXzNjA" target="_blank">🎮 Discord Server</a>
+            <a class="btn btn-secondary" href="https://youtube.com" target="_blank">▶️ YouTube: Faris Error 404</a>
+            <a class="btn btn-secondary" href="https://tiktok.com/@farzenix" target="_blank">🎵 TikTok: @farzenix</a>
+            <a class="btn btn-secondary" href="https://instagram.com/farzenix" target="_blank">📸 Instagram: @farzenix</a>
+            <!-- GANTI 628XXXXXXXXXX DENGAN NOMOR WHATSAPPMU -->
+            <a class="btn btn-primary" href="https://wa.me/628XXXXXXXXXX" target="_blank">💬 WhatsApp: [Isi Nomor di Kode]</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Kirim Pesan Langsung</h3>
+          <form onsubmit="handleContact(event)" style="margin-top: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Nama</label>
+              <input type="text" class="form-input" placeholder="Nama lengkapmu" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" placeholder="email@contoh.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Pesan</label>
+              <textarea class="form-textarea" rows="4" placeholder="Tulis pesan atau ajakan kolaborasi..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SERVICES -->
+    <section id="services" class="page-section">
+      <div class="section-header">
+        <span class="section-tag">Kolaborasi & Jasa</span>
+        <h2 class="section-title">Services</h2>
+        <p class="section-subtitle">Terbuka untuk kerja sama proyek kreatif dan teknologi.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>UI/UX Design</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin: 0.5rem 0 1rem;">Pembuatan desain antarmuka (UI/UX) untuk aplikasi maupun website dengan tampilan modern dan nyaman digunakan.</p>
+          <p style="font-weight: 700; color: var(--sky-primary); margin-bottom: 1rem;">Harga: [Isi Harga / Diskusi]</p>
+          <button class="btn btn-primary" style="width: 100%;" onclick="openPage('contact')">Pesan Jasa</button>
+        </div>
+        <div class="card">
+          <h3>Pembuatan Game</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin: 0.5rem 0 1rem;">Pengembangan game 2D/3D, mekanik gameplay, hingga prototyping menggunakan Unity, Unreal, atau Roblox.</p>
+          <p style="font-weight: 700; color: var(--sky-primary); margin-bottom: 1rem;">Harga: [Isi Harga / Diskusi]</p>
+          <button class="btn btn-primary" style="width: 100%;" onclick="openPage('contact')">Pesan Jasa</button>
+        </div>
+        <div class="card">
+          <h3>Edit Video</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin: 0.5rem 0 1rem;">Editing video podcast, konten YouTube, TikTok, maupun video kreatif lainnya dengan CapCut/Filmora.</p>
+          <p style="font-weight: 700; color: var(--sky-primary); margin-bottom: 1rem;">Harga: [Isi Harga / Diskusi]</p>
+          <button class="btn btn-primary" style="width: 100%;" onclick="openPage('contact')">Pesan Jasa</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TESTIMONI (Template Chat) -->
+    <section id="testimoni" class="page-section">
+      <div class="section-header">
+        <span class="section-tag">Respon & Ulasan</span>
+        <h2 class="section-title">Testimoni</h2>
+        <p class="section-subtitle">Template tampilan ala chat—tinggal duplikasi dan isi ulasan asli di kode.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="chat-bubble">
+          <strong>[Nama Pengirim 1]</strong> • <span style="font-size: 0.8rem; color: var(--sky-primary);">[Proyek/Peran]</span>
+          <p style="margin-top: 0.5rem; color: var(--text-muted);">"[Tulis isi testimoni atau respon chat terkait karyamu di sini.]"</p>
+        </div>
+        <div class="chat-bubble">
+          <strong>[Nama Pengirim 2]</strong> • <span style="font-size: 0.8rem; color: var(--sky-primary);">[Proyek/Peran]</span>
+          <p style="margin-top: 0.5rem; color: var(--text-muted);">"[Tulis isi testimoni atau respon chat terkait karyamu di sini.]"</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. BLOG / ARTIKEL (Template) -->
+    <section id="blog" class="page-section">
+      <div class="section-header">
+        <span class="section-tag">Catatan & Cerita</span>
+        <h2 class="section-title">Blog / Artikel</h2>
+        <p class="section-subtitle">Tempat berbagi proses belajar, cerita, dan tutorial. Tinggal isi template di bawah ini.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="project-thumb" style="height: 150px;">[Tempat Foto Artikel 1]</div>
+          <h3>[Judul Artikel / Cerita 1]</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin: 0.5rem 0 1rem;">[Tulis penjelasan atau cerita proses belajarmu di sini.]</p>
+        </div>
+        <div class="card">
+          <div class="project-thumb" style="height: 150px; background: linear-gradient(135deg, #0ea5e9, #06b6d4);">[Tempat Foto Artikel 2]</div>
+          <h3>[Judul Artikel / Cerita 2]</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin: 0.5rem 0 1rem;">[Tulis penjelasan atau cerita proses belajarmu di sini.]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. COMING SOON -->
+    <section id="soon1" class="page-section">
+      <div class="locked-panel">
+        <div class="lock-icon">🔒</div>
+        <h2>Halaman #9 — Coming Soon</h2>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">Fitur atau konten baru sedang disiapkan. Nantikan pembaruan berikutnya!</p>
+      </div>
+    </section>
+
+    <!-- 10. COMING SOON -->
+    <section id="soon2" class="page-section">
+      <div class="locked-panel">
+        <div class="lock-icon">🚀</div>
+        <h2>Halaman #10 — Coming Soon</h2>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">Slot khusus untuk proyek atau ide baru di masa mendatang.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 <strong>Farad</strong> (Faris Abiyyu Adjani) • Dibuat dengan semangat Game Development
+  </footer>
+
+  <script>
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const sections = document.querySelectorAll('.page-section');
+
+    function openPage(targetId) {
+      sections.forEach(sec => sec.classList.remove('active'));
+      navButtons.forEach(btn => btn.classList.remove('active'));
+
+      const targetSection = document.getElementById(targetId);
+      const targetBtn = document.querySelector(`.nav-btn[data-target="${targetId}"]`);
+
+      if (targetSection) targetSection.classList.add('active');
+      if (targetBtn) targetBtn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => openPage(btn.dataset.target));
+    });
+
+    function filterProjects(status, btnEl) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+
+      document.querySelectorAll('.project-item').forEach(item => {
+        if (status === 'all' || item.dataset.status === status) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    function handleFeedback(e) {
+      e.preventDefault();
+      alert('Terima kasih atas saran dan kritikmu! (Hubungkan ke Formspree/Web3Forms agar masuk ke emailmu)');
+      e.target.reset();
+    }
+
+    function handleContact(e) {
+      e.preventDefault();
+      alert('Pesan terkirim! (Hubungkan ke Formspree/Web3Forms agar masuk ke emailmu)');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

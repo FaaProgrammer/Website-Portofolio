@@ -13,28 +13,32 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <!-- Navigasi Utama 10 Halaman -->
+    <!-- Navigasi Utama 10 Halaman Responsif (Minimalis + Hamburger di HP) -->
     <header class="navbar">
       <div class="nav-inner">
         <div class="brand-logo" onclick="openPage('beranda')">
           <span class="brand-dot"></span>
           FARAD
         </div>
+
+        <!-- Tombol Menu (Hanya muncul di HP / Tablet) -->
+        <button class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
         <nav class="nav-menu" id="navMenu">
-          <button class="nav-btn active" data-target="beranda">
-            1. Beranda
-          </button>
-          <button class="nav-btn" data-target="project">2. Project</button>
-          <button class="nav-btn" data-target="education">
-            3. Edu & Skills
-          </button>
-          <button class="nav-btn" data-target="about">4. About Me</button>
-          <button class="nav-btn" data-target="contact">5. Contact</button>
-          <button class="nav-btn" data-target="services">6. Services</button>
-          <button class="nav-btn" data-target="testimoni">7. Testimoni</button>
-          <button class="nav-btn" data-target="blog">8. Blog</button>
-          <button class="nav-btn" data-target="soon1">9. Coming Soon</button>
-          <button class="nav-btn" data-target="soon2">10. Coming Soon</button>
+          <button class="nav-btn active" data-target="beranda">Beranda</button>
+          <button class="nav-btn" data-target="project">Project</button>
+          <button class="nav-btn" data-target="education">Edu & Skills</button>
+          <button class="nav-btn" data-target="about">About Me</button>
+          <button class="nav-btn" data-target="contact">Contact</button>
+          <button class="nav-btn" data-target="services">Services</button>
+          <button class="nav-btn" data-target="testimoni">Testimoni</button>
+          <button class="nav-btn" data-target="blog">Blog</button>
+          <button class="nav-btn" data-target="soon1">Soon 1</button>
+          <button class="nav-btn" data-target="soon2">Soon 2</button>
         </nav>
       </div>
     </header>

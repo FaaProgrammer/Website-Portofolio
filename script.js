@@ -65,3 +65,33 @@ function handleContact(e) {
   alert('Pesan terkirim! (Hubungkan ke Formspree/Web3Forms agar masuk ke emailmu)');
   e.target.reset();
 }
+
+// Toggle Hamburger Menu untuk HP / Tablet
+const navToggle = document.getElementById('navToggle');
+const navMenu = document.getElementById('navMenu');
+
+if (navToggle && navMenu) {
+  navToggle.addEventListener('click', () => {
+    const isOpen = navMenu.classList.toggle('open');
+    navToggle.classList.toggle('active', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+
+  // Otomatis tutup menu setelah salah satu halaman dipilih
+  navButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navMenu.classList.remove('open');
+      navToggle.classList.remove('active');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Tutup menu jika pengguna mengklik di luar area navbar
+  document.addEventListener('click', (e) => {
+    if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+      navMenu.classList.remove('open');
+      navToggle.classList.remove('active');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+}

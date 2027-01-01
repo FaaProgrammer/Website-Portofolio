@@ -533,3 +533,82 @@ footer {
   color: var(--sky-dark);
   font-size: 1.05rem;
 }
+
+/* Achievement Competition */
+.cert-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.cert-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--card-border);
+  background: #f0f9ff;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.cert-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  padding: 0.35rem;
+}
+
+.cert-img-wrap:hover {
+  border-color: var(--sky-bright);
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.2);
+}
+
+.cert-zoom-hint {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  background: rgba(12, 74, 110, 0.85);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.cert-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.cert-roles {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1.5px dashed rgba(14, 165, 233, 0.28);
+}
+
+.cert-roles-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--sky-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.cert-modal-content {
+  max-width: 880px;
+}
+
+.cert-modal-img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 2px solid var(--card-border);
+  display: block;
+}

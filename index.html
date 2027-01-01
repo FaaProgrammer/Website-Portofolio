@@ -22,7 +22,12 @@
         </div>
 
         <!-- Tombol Menu (Hanya muncul di HP / Tablet) -->
-        <button class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+        >
           <span></span>
           <span></span>
           <span></span>
@@ -37,7 +42,7 @@
           <button class="nav-btn" data-target="services">Services</button>
           <button class="nav-btn" data-target="testimoni">Testimoni</button>
           <button class="nav-btn" data-target="blog">Blog</button>
-          <button class="nav-btn" data-target="soon1">Soon 1</button>
+          <button class="nav-btn" data-target="achievement">Achievement</button>
           <button class="nav-btn" data-target="soon2">Soon 2</button>
         </nav>
       </div>
@@ -185,6 +190,30 @@
             <p class="meta-text"><strong>Deadline:</strong> 1 Minggu</p>
             <a
               href="https://youtu.be/0Rurrd7GEhg"
+              class="btn btn-primary btn-full"
+              target="_blank"
+              >Coba Sekarang</a
+            >
+          </div>
+
+          <!--Project 4-->
+          <div class="card project-item" data-status="dikerjakan">
+            <div class="thumb-box">
+              <img
+                src="asset/ambushed-within-gimersia-2026.png"
+                alt="GIMERSIA 2026"
+              />
+            </div>
+            <span class="badge badge-done">Selesai</span>
+            <h3 class="card-title">GIMERSIA 2026-Ambushed Within</h3>
+            <p class="card-text">
+              Game bernama Ambushed Within yaitu game tower defense. Game ini
+              dibuat dalam event GIMERSIA 2026 yang di selenggarakan pada bulan
+              November 2026
+            </p>
+            <p class="meta-text"><strong>Deadline:</strong> 2 Minggu</p>
+            <a
+              href="https://luminerex.itch.io/ambushed-within"
               class="btn btn-primary btn-full"
               target="_blank"
               >Coba Sekarang</a
@@ -396,7 +425,7 @@
               >
               <a
                 class="btn btn-secondary"
-                href="https://www.linkedin.com/in/faris-abiyyu-adjani-582a0036b"
+                href="https://www.linkedin.com/in/faris-abiyyu-adjani"
                 target="_blank"
               >
                 <svg
@@ -436,7 +465,11 @@
 
           <div class="card">
             <h3>Kirim Pesan Langsung</h3>
-            <form action="https://formspree.io/f/xaejkkld" method="POST" class="mt-sm">
+            <form
+              action="https://formspree.io/f/xaejkkld"
+              method="POST"
+              class="mt-sm"
+            >
               <div class="form-group">
                 <label class="form-label">Nama</label>
                 <input
@@ -768,15 +801,111 @@
         </div>
       </section>
 
-      <!-- 9. COMING SOON -->
-      <section id="soon1" class="page-section">
-        <div class="locked-panel">
-          <div class="lock-icon">🔒</div>
-          <h2>Halaman #9 — Coming Soon</h2>
+      <!-- 9. ACHIEVEMENT COMPETITION -->
+      <section id="achievement" class="page-section">
+        <div class="section-header">
+          <span class="section-tag">Penghargaan & Lomba</span>
+          <h2 class="section-title">Achievement Competition</h2>
           <p class="section-subtitle">
-            Fitur atau konten baru sedang disiapkan. Nantikan pembaruan
-            berikutnya!
+            Kumpulan sertifikat dan pencapaian dari berbagai kompetisi. Klik
+            gambar sertifikat untuk melihat lebih besar.
           </p>
+        </div>
+
+        <div class="grid-2" id="achievementGrid">
+          <!-- Sertifikat 1 -->
+          <article class="card cert-card">
+            <div
+              class="cert-img-wrap"
+              onclick="
+                openCertModal(
+                  'asset/certified-thecodeair-2024.png',
+                  'The Code Air Roblox 2024',
+                )
+              "
+            >
+              <img
+                src="asset/certified-thecodeair-2024.png"
+                alt="Sertifikat The Code Air Roblox 2024"
+              />
+              <span class="cert-zoom-hint">🔍 Klik untuk perbesar</span>
+            </div>
+
+            <div class="cert-meta">
+              <span class="badge badge-done">📅 8 Nov 2024</span>
+            </div>
+
+            <h3 class="card-title">The Code Air Roblox 2024</h3>
+            <p class="card-text">
+              Kompetisi pembuatan game Roblox bertema lingkungan. Membuat game
+              Roblox Obby edukatif yang mengajak pemain peduli terhadap
+              lingkungan.
+            </p>
+
+            <div class="cert-roles">
+              <span class="cert-roles-label">Posisi / Peran:</span>
+              <div class="chip-wrap">
+                <span class="chip">Game Programmer</span>
+                <span class="chip">Game Design</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card cert-card">
+            <div
+              class="cert-img-wrap"
+              onclick="
+                openCertModal('asset/certified-unityprogrammer-2026.png', 'Sertifikat Unity Programmer')
+              "
+            >
+              <img src="asset/certified-unityprogrammer-2026.png" alt="Sertifikat Unity Programmer" />
+              <span class="cert-zoom-hint">🔍 Klik untuk perbesar</span>
+            </div>
+
+            <div class="cert-meta">
+              <span class="badge badge-done">📅 23 September 2026</span>
+            </div>
+
+            <h3 class="card-title">Sertifikat Asosiasi Unity Programmer</h3>
+            <p class="card-text">
+              Sertifikat Asosiasi Unity Programmer sebagai validasi standar industri
+            </p>
+
+            <div class="cert-roles">
+              <span class="cert-roles-label">Posisi / Peran:</span>
+              <div class="chip-wrap">
+                <span class="chip">Game Development</span>
+                <span class="chip">Game Programmer</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sertifikat 2 -->
+
+          <!-- TEMPLATE SERTIFIKAT BARU (Copy blok <article> di bawah ini untuk menambah sertifikat) -->
+          <!--
+          <article class="card cert-card">
+            <div class="cert-img-wrap" onclick="openCertModal('asset/nama-sertifikat.png', 'Judul Sertifikat')">
+              <img src="asset/nama-sertifikat.png" alt="Judul Sertifikat" />
+              <span class="cert-zoom-hint">🔍 Klik untuk perbesar</span>
+            </div>
+
+            <div class="cert-meta">
+              <span class="badge badge-done">📅 [Bulan Tahun]</span>
+            </div>
+
+            <h3 class="card-title">[Judul Sertifikat / Nama Lomba]</h3>
+            <p class="card-text">[Penjelasan detail singkat mengenai lomba dan hasil karyamu.]</p>
+
+            <div class="cert-roles">
+              <span class="cert-roles-label">Posisi / Peran:</span>
+              <div class="chip-wrap">
+                <span class="chip">[Posisi 1]</span>
+                <span class="chip">[Posisi 2]</span>
+              </div>
+            </div>
+          </article>
+          -->
         </div>
       </section>
 
@@ -803,6 +932,26 @@
           ✕ Tutup
         </button>
         <div id="blogModalInner"></div>
+      </div>
+    </div>
+
+    <!-- Popup Zoom Gambar Sertifikat -->
+    <div
+      class="blog-modal"
+      id="certModal"
+      onclick="if (event.target === this) closeCertModal();"
+    >
+      <div class="blog-modal-content cert-modal-content">
+        <button class="blog-modal-close" onclick="closeCertModal()">
+          ✕ Tutup
+        </button>
+        <h3 id="certModalTitle" class="modal-article-title"></h3>
+        <img
+          id="certModalImg"
+          src=""
+          alt="Preview Sertifikat"
+          class="cert-modal-img"
+        />
       </div>
     </div>
 

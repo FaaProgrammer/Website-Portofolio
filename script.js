@@ -95,3 +95,24 @@ if (navToggle && navMenu) {
     }
   });
 }
+
+// Popup Zoom Gambar Sertifikat
+function openCertModal(imgSrc, title) {
+  const modal = document.getElementById('certModal');
+  const img = document.getElementById('certModalImg');
+  const heading = document.getElementById('certModalTitle');
+  if (modal && img && heading) {
+    img.src = imgSrc;
+    heading.textContent = title;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeCertModal() {
+  const modal = document.getElementById('certModal');
+  if (modal) {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
